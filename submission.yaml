@@ -21,7 +21,7 @@
 
 
 name: pirogov-harness
-model_api: openai-compatible/gpt-oss-120b
+model_api: openai-compatible/openai/gpt-oss-120b
 model_base_url: https://foundation-models.api.cloud.ru/v1
 install: >-
   uv venv --python 3.12 /opt/harness/venv
