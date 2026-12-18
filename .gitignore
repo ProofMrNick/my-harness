@@ -1,0 +1,41 @@
+# Local files: the kit builds what git tracks plus the untracked files git does not ignore, so keep these out.
+# Keys for local runs (--env-file) stay out of git and out of the build.
+*.env
+.venv/
+__pycache__/
+*.pyc
+runs/
+
+*.env
+*.env.local
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+.venv/
+venv/
+env/
+
+runs/
+tmp/
+hf/
+pip-cache/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# OS
+.DS_Store
+desktop.ini
