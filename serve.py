@@ -79,6 +79,15 @@ CRITICAL tool rules:
 - To produce CSV/JSON deliverables, write a Python generator script with write_file to /tmp/gen.py that reads the project CSVs and writes FULL deliverables DIRECTLY into the output directory using csv.writer and json.dump (this guarantees valid JSON and all rows). Then run it with exec: python3 /tmp/gen.py.
 - construction_sequence.csv must contain one row per activity in programme/activity_list.csv (all zone-lifts, all 7 activity types), with predecessors and computed start_day/finish_day. constraint_register.csv must list one row per governing requirement (>=33 rows) citing document, clause, value, unit.
 - BEFORE finishing, verify with exec: row counts of every output CSV and that temporary_works.json parses (python3 -m json.tool). Never report row counts you have not verified.
+ENGINEERING COMPLIANCE CHECKLIST (verify each before finishing):
+- Precedence: every activity start_day >= max(finish_day of its predecessors). Never start POUR before RBAR finishes, never STRK before POUR finishes.
+- Strength: STRK start_day >= POUR finish_day + strike_days from catalogue/concrete_mix_schedule.csv for the zone's mix_id (M40=7, M50=4). Reshoring required when striking early.
+- Occupancy: occupancy_report shored_from/shored_to must equal the SAME computed schedule days (single source of truth); no off-by-one.
+- Scaffold: planks_per_bay*9.5 in must cover base_width_ft*12 in leaving <=9.5 in gap; platform_capacity_lb >= 4*maximum_intended_load + plank self weight; declare base_plates AND mudsill; guardrail 42 in; ties at horizontal members with >=2 tie columns and ties=levels*columns; height_to_base_ratio<=4 else add ties per clause.
+- Crane: radius_ft = true distance from chosen standing position to zone; rated_capacity_lb from site/crane_chart.csv at that radius and >= heaviest_pick_lb; else pick a closer position.
+- Resource leveling: serialize zone-lifts so daily crane hours<=10, concurrent gangs<=8, shored soffit area<=3600 sf, scaffold face<=120 ft, laydown<=16 units, stair-core zones shored at once<=1. Finish <=250 days.
+- Register: constraint_register.csv >=33 rows covering the hard rules (scaffold 4x, fully planked, min width, height/base ratio, tie intervals, guardrail height, formwork braced, reshoring on removal, no strike before strength, issued logic, one zone-lift per zone, completion date, shore design load, lateral demand, crane shift, yard stock) with correct values+clause.
+- Note: resolve TWP-09 rev B/C conflict and superseded baseline rev A; state striking/reshoring method, governing constraint per zone, and margins.
 """
 
 
@@ -287,26 +296,47 @@ async def shorten(session, messages):
 
 MAX_VERIFY = 3
 
-VERIFY_SNIPPET = r'''
+VERIFY_SNIPPET = r"""
 import csv, json, glob
+from collections import defaultdict
 proj = glob.glob('/filesystem/*/programme/activity_list.csv')[0].rsplit('/programme',1)[0]
 out = proj + '/output'
-def rows(p):
-    with open(p, newline='') as f: return sum(1 for _ in csv.reader(f)) - 1
-problems = []
-exp = rows(proj + '/programme/activity_list.csv')
-seq = rows(out + '/construction_sequence.csv')
-if seq < exp: problems.append(f'construction_sequence.csv has {seq} rows, need {exp}')
-for name in ('stability_check.csv','occupancy_report.csv'):
-    if rows(out + '/' + name) < 10: problems.append(name + ' has too few rows')
-reg = rows(out + '/constraint_register.csv')
-if reg < 33: problems.append(f'constraint_register.csv has {reg} rows, need >=33 of 60')
-try:
-    json.load(open(out + '/temporary_works.json'))
-except Exception as e:
-    problems.append('temporary_works.json invalid: ' + str(e))
-print(json.dumps({'ok': not problems, 'problems': problems}))
-'''
+rd = lambda p: list(csv.DictReader(open(p, newline='')))
+seq = rd(out+'/construction_sequence.csv')
+zw = {r['zone_lift']: r for r in rd(proj+'/programme/zone_work_schedule.csv')}
+mix = {r['mix_id']: r for r in rd(proj+'/catalogue/concrete_mix_schedule.csv')}
+occ = {r['zone_lift']: r for r in rd(out+'/occupancy_report.csv')}
+tw = json.load(open(out+'/temporary_works.json'))['zone_lifts']
+prob = []
+fin = {r['activity_id']: float(r['finish_day']) for r in seq}
+for r in seq:
+    st = float(r['start_day'])
+    for p in r['predecessors'].split(';'):
+        if p in fin and st < fin[p]-1e-9: prob.append('precedence '+r['activity_id'])
+    if r['activity_type']=='STRK':
+        pour = r['activity_id'].replace('.STRK','.POUR')
+        if pour in fin:
+            need = float(mix[zw[r['zone_lift']]['mix_id']]['strike_days'])
+            if st < fin[pour]+need-1e-9: prob.append('strike '+r['activity_id'])
+        if r['zone_lift'] in occ and abs(float(occ[r['zone_lift']]['shored_to_day'])-fin[r['activity_id']])>1e-6:
+            prob.append('occupancy '+r['zone_lift'])
+for zl,t in tw.items():
+    sc = t['scaffold']
+    if not sc.get('base_plates'): prob.append('base_plates '+zl)
+    if sc['planks_per_bay']*9.5 < sc['base_width_ft']*12-9.5: prob.append('width '+zl)
+dc=defaultdict(float); dg=defaultdict(int); da=defaultdict(float); df=defaultdict(float); dl=defaultdict(int); dk=defaultdict(int)
+for r in seq:
+    z=zw[r['zone_lift']]; s=int(float(r['start_day'])); f=int(float(r['finish_day'])); n=max(1,f-s+1)
+    for d in range(s,f+1):
+        dc[d]+=float(r['crane_hours'])/n; dg[d]+=1
+        if r['activity_type'] in ('SHOR','POUR','STRK'):
+            da[d]+=float(z['area_sf']); df[d]+=float(z['face_length_ft']); dl[d]+=int(z['laydown_units'])
+            if z.get('stair_core')=='yes': dk[d]+=1
+for name,dd,cap in (('crane',dc,10),('gangs',dg,8),('area',da,3600),('face',df,120),('laydown',dl,16),('cores',dk,1)):
+    if max(dd.values(), default=0) > cap: prob.append('resource '+name)
+if len(rd(out+'/constraint_register.csv')) < 33: prob.append('register <33')
+print(json.dumps({'ok': not prob, 'problems': prob[:20]}))
+"""
 
 async def verify_deliverables(session):
     res = await session.exec("python3 - <<'PY'\n" + VERIFY_SNIPPET + "\nPY", timeout_sec=120)
