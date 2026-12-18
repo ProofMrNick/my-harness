@@ -22,7 +22,7 @@
 
 name: pirogov-harness
 model_api: openai-compatible/gpt-oss-120b
-#model_base_url: https://foundation-models.api.cloud.ru/v1
+model_base_url: https://foundation-models.api.cloud.ru/v1
 serve: python {src}/serve.py
 env:
   MAX_OUTPUT_TOKENS: "16000"

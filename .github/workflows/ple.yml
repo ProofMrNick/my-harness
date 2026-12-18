@@ -1,0 +1,40 @@
+name: ple-dev-task
+on: workflow_dispatch
+
+jobs:
+  ple:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Free disk space
+        run: |
+          sudo rm -rf /opt/hostedtoolcache /usr/share/dotnet /usr/local/lib/android
+          df -h /
+
+      - name: Clone competition repo
+        run: git clone --depth 1 https://github.com/google-research/ple.git ple
+
+      - name: Clone harness repo
+        run: git clone --depth 1 https://github.com/ProofMrNick/my-harness.git my-harness
+
+      - name: Install uv + harbor
+        run: |
+          pip install uv
+          uv tool install harbor==0.20.0 --with websockets
+
+      - name: Env file from secrets
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          MODEL_API_KEY: ${{ secrets.MODEL_API_KEY }}
+        run: printf 'HF_TOKEN=%s\nMODEL_API_KEY=%s\n' "$HF_TOKEN" "$MODEL_API_KEY" > ple/local.env
+
+      - name: Run one dev task
+        run: cd ple && uv run python eval/run.py ../my-harness --env-file local.env --tasks frame-extension-method --trials 1
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ple-run
+          path: |
+            my-harness/artifacts
+            ple/runs
