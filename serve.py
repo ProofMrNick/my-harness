@@ -300,15 +300,17 @@ async def solve(session):
     if wrap_up and messages[-1:] != [WRAP_UP]:  # asked once, also on a retry
       messages.append(dict(WRAP_UP))
     try:  # a call still running when the wrap-up starts is stopped
+      kwargs = dict(
+          model=MODEL,
+          messages=marked(messages),
+          tools=TOOLS,
+          tool_choice="none" if wrap_up else "auto",
+          max_completion_tokens=MAX_OUTPUT_TOKENS,
+      )
+      if os.environ.get("STRICT_PARAMS", "1") == "1":
+          kwargs["reasoning_effort"] = EFFORT
       reply = await asyncio.wait_for(
-          client.chat.completions.create(
-              model=MODEL,
-              messages=marked(messages),
-              tools=TOOLS,
-              tool_choice="none" if wrap_up else "auto",
-              reasoning_effort=EFFORT,
-              max_completion_tokens=MAX_OUTPUT_TOKENS,
-          ),
+          client.chat.completions.create(**kwargs),
           None if left is None or wrap_up else left - WRAP_UP_SEC,
       )
     except asyncio.TimeoutError:
