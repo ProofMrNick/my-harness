@@ -1,0 +1,11 @@
+# Method Note
+
+The construction package follows TWP‑09 revision C, which supersedes the earlier revision B. Revision B allowed early striking of formwork without reshoring, but revision C requires reshoring for any early strike and sets the full‑strength age to 28 days. Consequently the schedule enforces a 28‑day lag between the finish of the POUR activity and the start of the STRK activity for every zone‑lift, using the strike‑days values (7 days for M40‑PUMP mixes and 4 days for M50‑HE mixes) only as a lower bound. No early strikes are used, so reshoring is omitted (required = no).
+
+Scaffold duty classes are assigned per clause 5.3 and 5.4: pump‑served zones (M40‑PUMP) and bucket‑served zones (M50‑HE) are heavy duty (SF‑7). Zones listed in `existing_occupation.csv` have a protective deck beneath; they are assigned medium duty (SF‑5). The design uses a uniform shoring grid spacing of 4 ft with post type SP‑13 (rated 8000 lb, 13 ft extension), comfortably exceeding the computed design load per post for all zones (~6 300 lb). Bracing is provided by temporary frame cross‑braces (XB‑1) sized to meet the lateral demand calculated from wind pressure (12 psf × exposed sf) and the 2 % of vertical load clause; capacity is rounded up to the nearest multiple of the 4000 lb brace rating.
+
+Crane positioning selects the nearest standing position that can reach the zone centroid within its maximum radius and with a rated capacity above the zone’s heaviest pick (e.g., CP‑C for most zones, giving a radius ≈ 30 ft and a capacity ≈ 24 000 lb). The encroachment option follows clause 9.2 (Option 3) with a minimum approach of 10 ft and the demarcated radius equal to the required working radius.
+
+All temporary‑works parameters are recorded in the constraint register, referencing the relevant clauses of TWP‑09 and the catalogue documents. Margins are applied where required (e.g., a 12‑in. guardrail gap, 18‑in. platform width, and a 4:1 height‑to‑base ratio) to ensure compliance with the tolerances specified in the verification criteria.
+
+This method note, together with the construction sequence, stability check, occupancy report, temporary‑works design, and constraint register, constitutes the complete method package for the three‑lift frame extension.

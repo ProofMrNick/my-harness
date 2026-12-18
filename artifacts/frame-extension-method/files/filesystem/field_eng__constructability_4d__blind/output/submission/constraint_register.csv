@@ -1,0 +1,40 @@
+requirement,document,clause,value,unit,items_bound
+programme_deadline_days,TWP-09_parameters.csv,3.3,250,days,all
+scaffold_capacity_factor,TWP-09_parameters.csv,4.1,4,x maximum intended load,all
+platform_min_width_in,TWP-09_parameters.csv,4.2,18,in,all
+platform_front_edge_max_in,TWP-09_parameters.csv,4.3,14,in,all
+height_to_base_ratio_limit,TWP-09_parameters.csv,4.4,4,ratio,all
+tie_interval_narrow_ft,TWP-09_parameters.csv,4.4,20,ft,all
+tie_interval_wide_ft,TWP-09_parameters.csv,4.4,26,ft,all
+tie_horizontal_interval_max_ft,TWP-09_parameters.csv,4.4,30,ft,all
+allowable_bearing_psf,TWP-09_parameters.csv,4.5,2000.0,psf,all
+rest_platform_interval_ft,TWP-09_parameters.csv,4.6,35,ft,all
+fall_protection_height_ft,TWP-09_parameters.csv,4.7,10,ft,all
+guardrail_min_height_in,TWP-09_parameters.csv,4.7,38,in,all
+guardrail_max_height_in,TWP-09_parameters.csv,4.7,45,in,all
+formwork_psf,TWP-09_parameters.csv,6.1,10.0,psf,all
+live_load_pump_psf,TWP-09_parameters.csv,6.1,50.0,psf,all
+live_load_bucket_psf,TWP-09_parameters.csv,6.1,75.0,psf,all
+protective_deck_psf,TWP-09_parameters.csv,6.1,15.0,psf,all
+form_assembly_depth_ft,TWP-09_parameters.csv,6.1,0.75,ft,all
+construction_wind_psf,TWP-09_parameters.csv,6.2,12.0,psf,all
+notional_lateral_fraction,TWP-09_parameters.csv,6.2,0.02,of vertical load,all
+full_strength_days,TWP-09_parameters.csv,6.3,28,days,all
+reshore_spacing_ft,TWP-09_parameters.csv,6.4,8.0,ft,all
+egress_cores_shored_max,TWP-09_parameters.csv,7.3,1,stair-core zones,all
+crane_shift_hours,TWP-09_parameters.csv,8.1,10.0,crane hours per day,all
+crew_cap,TWP-09_parameters.csv,8.2,8,gangs,all
+shoring_stock_sf,TWP-09_parameters.csv,8.3,3600.0,sf of soffit,all
+scaffold_stock_ft,TWP-09_parameters.csv,8.3,120.0,ft of face,all
+reshore_stock_fraction,TWP-09_parameters.csv,8.3,0.25,of zone area,all
+laydown_capacity_units,TWP-09_parameters.csv,8.4,16,units,all
+table_a_min_approach_ft,TWP-09_parameters.csv,9.2,10.0,ft,all
+programme_day_cost_units,TWP-09_parameters.csv,10.2,4.0,units per day,all
+programme_deadline_days,TWP-09_temporary_works_procedure.md,3.3,250,days,entire programme
+scaffold_capacity_factor,TWP-09_temporary_works_procedure.md,4.1,4,x maximum intended load,scaffolds
+platform_min_width_in,TWP-09_temporary_works_procedure.md,4.2,18,in,scaffolds
+guardrail_min_height_in,TWP-09_temporary_works_procedure.md,4.7,38,in,guardrails
+guardrail_max_height_in,TWP-09_temporary_works_procedure.md,4.7,45,in,guardrails
+full_strength_days,TWP-09_temporary_works_procedure.md,6.3,28,days,concrete
+strike_days_M40,TWP-09_temporary_works_procedure.md,5.3,7,days,M40
+strike_days_M50,TWP-09_temporary_works_procedure.md,5.3,4,days,M50

@@ -35,6 +35,10 @@ jobs:
       - name: Run one dev task
         run: cd ple && uv run python eval/run.py ../my-harness --env-file local.env --tasks frame-extension-method --trials 1
 
+      - name: kit check (formal validation)
+        if: always()
+        run: cd ple && uv run python -m kit check ../my-harness --env-file local.env --no-smoke || true
+
       - name: Upload results
         if: always()
         uses: actions/upload-artifact@v4

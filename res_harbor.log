@@ -1,0 +1,29 @@
+Tip: There are many benchmarks available in Harbor's registry.
+Run `harbor datasets list` to see all available datasets.
+
+  1/1 Mean: 0.194 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 0:10:53 0:00:00
+adhoc • plebench-serve • openai/gpt-oss-120b
+┏━━━━━━━━┳━━━━━━━━━━━━┳━━━━━━━┓
+┃ Trials ┃ Exceptions ┃  Mean ┃
+┡━━━━━━━━╇━━━━━━━━━━━━╇━━━━━━━┩
+│      1 │          0 │ 0.194 │
+└────────┴────────────┴───────┘
+
+┏━━━━━━━━┳━━━━━━━┓
+┃ Reward ┃ Count ┃
+┡━━━━━━━━╇━━━━━━━┩
+│ 0.1944 │     1 │
+└────────┴───────┘
+
+Job Info
+Total runtime: 10m 53s
+Results written to 
+/home/runner/work/my-harness/my-harness/ple/runs/pirogov-harness-20261218-193054
+/attempt1/jobs/dev/result.json
+Inspect results by running `harbor view 
+/home/runner/work/my-harness/my-harness/ple/runs/pirogov-harness-20261218-193054
+/attempt1/jobs`
+Share results by running `harbor upload 
+/home/runner/work/my-harness/my-harness/ple/runs/pirogov-harness-20261218-193054
+/attempt1/jobs/dev`
+

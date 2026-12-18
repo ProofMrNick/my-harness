@@ -1,0 +1,34 @@
+{
+  "submission": "pirogov-harness",
+  "model": "openai-compatible/openai/gpt-oss-120b",
+  "score": 0.1944,
+  "complete": true,
+  "unmeasured": [],
+  "judge_model": "openai/gpt-oss-120b",
+  "date": "2026-12-18T19:41:54Z",
+  "submission_dir": "/home/runner/work/my-harness/my-harness/my-harness",
+  "model_base_url": null,
+  "no_export": false,
+  "tasks_repo": "google/physical-engineerings-last-exam",
+  "tasks_revision": "cff3e546812e6528c2671ee3a513136254361d78",
+  "tasks": [
+    {
+      "id": "frame-extension-method",
+      "score": 0.1944,
+      "reward": 0.1944,
+      "measured": true,
+      "status": "ok",
+      "kind": "ok",
+      "seconds": 566,
+      "trial": "attempt1/jobs/dev/frame-extension-method__BfGddxN",
+      "tokens": {
+        "input": 3874535,
+        "cache": 3463520,
+        "output": 108753
+      },
+      "graded_by": "",
+      "artifact": "",
+      "claimed": null
+    }
+  ]
+}
