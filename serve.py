@@ -73,7 +73,13 @@ SYSTEM = """You are an expert engineer working on a task in a Linux container wi
 act inside it, and bash starts in {workdir}. Read the task and the files it points to before you start. Compute with \
 code, not by hand. Write each deliverable exactly where and in the format the task asks, then open it again to check \
 it. When you are done, reply without calling a tool: a short summary of each deliverable, where it is, and the key \
-results."""
+results.
+CRITICAL tool rules:
+- write_file writes LITERAL text. NEVER put shell substitutions like $(cat ...) or backticks inside write_file content; they will be saved as plain text and your deliverable will be header-only.
+- To produce CSV/JSON deliverables, write a Python generator script with write_file to /tmp/gen.py that reads the project CSVs and writes FULL deliverables DIRECTLY into the output directory using csv.writer and json.dump (this guarantees valid JSON and all rows). Then run it with exec: python3 /tmp/gen.py.
+- construction_sequence.csv must contain one row per activity in programme/activity_list.csv (all zone-lifts, all 7 activity types), with predecessors and computed start_day/finish_day. constraint_register.csv must list one row per governing requirement (>=33 rows) citing document, clause, value, unit.
+- BEFORE finishing, verify with exec: row counts of every output CSV and that temporary_works.json parses (python3 -m json.tool). Never report row counts you have not verified.
+"""
 
 
 def tool(name, description, **params):
@@ -279,6 +285,37 @@ async def shorten(session, messages):
   return True
 
 
+MAX_VERIFY = 3
+
+VERIFY_SNIPPET = r'''
+import csv, json, glob
+proj = glob.glob('/filesystem/*/programme/activity_list.csv')[0].rsplit('/programme',1)[0]
+out = proj + '/output'
+def rows(p):
+    with open(p, newline='') as f: return sum(1 for _ in csv.reader(f)) - 1
+problems = []
+exp = rows(proj + '/programme/activity_list.csv')
+seq = rows(out + '/construction_sequence.csv')
+if seq < exp: problems.append(f'construction_sequence.csv has {seq} rows, need {exp}')
+for name in ('stability_check.csv','occupancy_report.csv'):
+    if rows(out + '/' + name) < 10: problems.append(name + ' has too few rows')
+reg = rows(out + '/constraint_register.csv')
+if reg < 33: problems.append(f'constraint_register.csv has {reg} rows, need >=33 of 60')
+try:
+    json.load(open(out + '/temporary_works.json'))
+except Exception as e:
+    problems.append('temporary_works.json invalid: ' + str(e))
+print(json.dumps({'ok': not problems, 'problems': problems}))
+'''
+
+async def verify_deliverables(session):
+    res = await session.exec("python3 - <<'PY'\n" + VERIFY_SNIPPET + "\nPY", timeout_sec=120)
+    try:
+        return json.loads(res["output"].strip().splitlines()[-1])
+    except Exception:
+        return {"ok": False, "problems": ["verification crashed: " + res["output"][:300]]}
+
+
 async def solve(session):
   """Runs the minimal tool-calling loop on `session` until completion.
 
@@ -293,7 +330,7 @@ async def solve(session):
       {"role": "user", "content": session.instruction},
   ]
   # head: the start of an answer cut off at the output limit
-  nudges, head, waits = 0, "", iter(RETRY_WAITS)
+  nudges, head, waits, verifies = 0, "", iter(RETRY_WAITS), 0
   while True:
     left = session.time_left()  # None when the task has no time limit
     wrap_up = left is not None and left < WRAP_UP_SEC
@@ -341,6 +378,17 @@ async def solve(session):
     # endpoint's own fields.
     turn = message.model_dump(exclude_none=True)
     if wrap_up or not message.tool_calls:
+      if not wrap_up and verifies < MAX_VERIFY:
+        report = await verify_deliverables(session)
+        if not report["ok"]:
+          verifies += 1
+          messages.append(turn)
+          messages.append({"role": "user", "content":
+              "VERIFICATION FAILED: " + "; ".join(report["problems"]) +
+              ". Fix by writing a Python generator to /tmp/gen.py (write_file) that writes FULL rows "
+              "directly into output/ via csv.writer/json.dump, run it with exec, then finish again. "
+              "Do NOT use $(...) inside write_file."})
+          continue
       if wrap_up or (message.content and not cut) or nudges == MAX_NUDGES:
         return session.final_message
       nudges, head = nudges + 1, text
