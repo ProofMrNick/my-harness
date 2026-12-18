@@ -23,6 +23,9 @@
 name: pirogov-harness
 model_api: openai-compatible/gpt-oss-120b
 model_base_url: https://foundation-models.api.cloud.ru/v1
-serve: python {src}/serve.py
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install --python /opt/harness/venv/bin/python -r {src}/requirements.txt
+serve: /opt/harness/venv/bin/python {src}/serve.py
 env:
   MAX_OUTPUT_TOKENS: "16000"
