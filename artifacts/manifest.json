@@ -1,38 +1,40 @@
 {
   "format": 1,
   "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
-  "created": "2026-12-18T19:41:54Z",
+  "created": "2026-12-18T22:13:38Z",
   "harness": {
     "name": "pirogov-harness",
     "model_api": "openai-compatible/openai/gpt-oss-120b",
-    "tree": "bc6536efad26a7f4ee1a2195b9610c6d189297583f495594193b732b33c1ac6d",
+    "tree": "fae2d8ed9837d53d4573e2d55ae6d23d8c03c8916880af623ceda796fd73dd28",
     "files": {
       ".gitattributes": "100644 94f480de94e1d767531580401cbf13844868e82b",
-      ".github/workflows/ple.yml": "100644 856dceb22a4c144bdd95a41f086ea8ba611d272c",
+      ".github/workflows/ple.yml": "100644 71057f215c73ed4108db4cf9cedd6545e32fc208",
       ".gitignore": "100644 132d27f1446aab16652f900e18f6532acfc42815",
       "README.md": "100644 16c622341f5fc78a465dc8027803355fee4c27fd",
       "harness.py": "100644 bc6f884cb2b7fe55d6ad28d7b99ad9640f6832e9",
       "mini_eval.py": "100644 bf3e57178bb2b0045b733ca2184a4e8b68100c1e",
       "requirements.txt": "100644 3fb31fb3f9b46472194145a9dbb7ab58980daf5e",
+      "res_harbor.log": "100644 9200e141e52d97a42978758a56946c75707866ec",
+      "res_results.json": "100644 fbdffee60257370e35e1de57134856055a5ede09",
       "serve.py": "100644 d0bd5151ea76e5747f0663c2b06e465a7e7f98b3",
       "submission.yaml": "100644 699c49b7ebf8220ea0b1e2a4f918d4f6e6ae757c",
       "taskbridge.py": "100644 26cc3d6cf8dbcaed859731ce9a6881f4ca8bfe40"
     },
-    "commit": "0fad667c1432c020ad186bc957ecee96fa58521c",
+    "commit": "dfc756d1ce4c7bdfa000e7e34710b3795dce35c9",
     "dirty": false
   },
   "tasks": {
     "frame-extension-method": {
-      "run": "pirogov-harness-20261218-193054",
-      "trial": "frame-extension-method__BfGddxN",
+      "run": "pirogov-harness-20261218-220245",
+      "trial": "frame-extension-method__m2aL9rT",
       "ended": "ok",
-      "reward": 0.1944,
-      "tree": "bc6536efad26a7f4ee1a2195b9610c6d189297583f495594193b732b33c1ac6d",
+      "reward": 0.234,
+      "tree": "fae2d8ed9837d53d4573e2d55ae6d23d8c03c8916880af623ceda796fd73dd28",
       "dev_set": "85ad6d96fbf76ee64d9fb6339b3bf342b07128a2ebadc0a10f008c95dac01a48",
       "files": {
-        "filesystem/field_eng__constructability_4d__blind/output/submission.zip": "987d0ae73d59ac61c6e12952f9002e8e12c617fb"
+        "filesystem/field_eng__constructability_4d__blind/output/submission.zip": "078715dddf42d1d73859000b328cb387a98cd9ab"
       },
-      "final_message": "17a6d711b73d7918b93df75e3124f64ccb39f03f",
+      "final_message": "8ad9112096a1511354979e04bd4ed0bc629c8f7e",
       "deleted": [],
       "skipped": []
     }

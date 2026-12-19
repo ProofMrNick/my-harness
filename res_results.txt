@@ -1,11 +1,11 @@
 {
   "submission": "pirogov-harness",
   "model": "openai-compatible/openai/gpt-oss-120b",
-  "score": 0.1944,
+  "score": 0.234,
   "complete": true,
   "unmeasured": [],
   "judge_model": "openai/gpt-oss-120b",
-  "date": "2026-12-18T19:41:54Z",
+  "date": "2026-12-18T22:13:38Z",
   "submission_dir": "/home/runner/work/my-harness/my-harness/my-harness",
   "model_base_url": null,
   "no_export": false,
@@ -14,17 +14,17 @@
   "tasks": [
     {
       "id": "frame-extension-method",
-      "score": 0.1944,
-      "reward": 0.1944,
+      "score": 0.234,
+      "reward": 0.234,
       "measured": true,
       "status": "ok",
       "kind": "ok",
-      "seconds": 566,
-      "trial": "attempt1/jobs/dev/frame-extension-method__BfGddxN",
+      "seconds": 551,
+      "trial": "attempt1/jobs/dev/frame-extension-method__m2aL9rT",
       "tokens": {
-        "input": 3874535,
-        "cache": 3463520,
-        "output": 108753
+        "input": 6156030,
+        "cache": 5686144,
+        "output": 108149
       },
       "graded_by": "",
       "artifact": "",
